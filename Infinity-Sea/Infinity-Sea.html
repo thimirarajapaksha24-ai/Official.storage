@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="
+                                                    width=device-width, 
+                                                    initial-scale=1, 
+                                                    maximum-scale=1, 
+                                                    user-scalable=no, 
+                                                    viewport-fit=cover">
+<title>Infinite Sea – Boat Game</title>
+<link rel="stylesheet" href="Styles\style.css">
+</head>
+<body>
+
+<div id="top" class="panel">
+  <div class="title">⛵ INFINITE SEA</div>
+  <div class="stat"><b id="hDist">0</b><span>Distance (m)</span></div>
+  <div class="stat"><b id="hScore">0</b><span>Score</span></div>
+  <div class="stat"><b id="hBest">0</b><span>Best</span></div>
+</div>
+
+<div id="status" class="panel">
+  <h3>Status</h3>
+  <div class="row"><span>Speed</span><b><span id="hSpeed">0</span> kn</b></div>
+  <div class="row"><span>Hull</span><span id="hHealthTxt">100%</span></div>
+  <div class="bar"><i id="hHealth"></i></div>
+  <div class="row"><span>🛟 Buoys</span><b id="hBuoys">0</b></div>
+  <div class="row hintrow" style="opacity:.6;font-size:11px;line-height:1.5;display:block">Stay away from rocks and ice mountains, and collect the red buoys!</div>
+</div>
+
+<div id="env" class="panel">
+  <button class="ebtn on" id="bDay" title="Day (1)">☀️<small>Day</small></button>
+  <button class="ebtn" id="bNight" title="Night (2)">🌙<small>Night</small></button>
+  <button class="ebtn" id="bRain" title="Rain (3)">🌧️<small>Rain</small></button>
+  <button class="ebtn" id="bSound" title="Sound (M)">🔊<small>Sound</small></button>
+  <button class="ebtn" id="bFull" title="Fullscreen">⛶<small>Full</small></button>
+</div>
+
+<div id="help" class="panel">
+  <h3>Controls</h3>
+  <ul class="hDrive">
+    <li><kbd>↑</kbd><kbd>W</kbd> Forward</li>
+    <li><kbd>↓</kbd><kbd>S</kbd> Brake / Reverse</li>
+    <li><kbd>←</kbd><kbd>→</kbd> / <kbd>A</kbd><kbd>D</kbd> Steer</li>
+    <li><kbd>E</kbd> Get off the boat.</li>
+  </ul>
+  <ul class="hWalk">
+    <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Walk / Swim</li>
+    <li>Mouse drag / <kbd>←</kbd><kbd>→</kbd> Direction of gaze</li>
+    <li><kbd>Shift</kbd> Run</li>
+    <li><kbd>E</kbd> Get on the boat (come closer)</li>
+  </ul>
+  <ul>
+    <li><kbd>1</kbd> Day &nbsp;<kbd>2</kbd> Night &nbsp;<kbd>3</kbd> Rain</li>
+    <li><kbd>R</kbd> Restart &nbsp;<kbd>M</kbd> Mute</li>
+  </ul>
+</div>
+
+<div id="pads">
+  <div class="cl"><button class="pbtn" data-k="left">◀</button><button class="pbtn" data-k="right">▶</button></div>
+  <div class="cl"><button class="pbtn" data-k="down">▼</button><button class="pbtn" data-k="up">▲</button></div>
+</div>
+<div id="stick"><div id="knob"></div></div>
+<button id="act">Get off</button>
+
+<div id="flash"></div>
+<div id="bolt"></div>
+<div id="toast"></div>
+
+<div id="start" class="overlay">
+  <div class="card">
+    <h1>Infinite Sea</h1>
+    <p>Navigate the boat through rocks and large ice mountains. Collect red buoys to increase your score.</p>
+    <p>☀️ Day / 🌙 Night / 🌧️ Change the environment using the Rain buttons. <b>E</b> / <b>🚶 Get off</b> You can get off the boat, walk around the area, and then get back on.</p>
+    <button class="btn" id="startBtn">START</button>
+    <p style="font-size:11px;opacity:.55">🔊 The best experience with sound</p>
+  </div>
+</div>
+
+<div id="over" class="overlay hidden">
+  <div class="card">
+    <h1>Boat Wrecked 💥</h1>
+    <p>Distance: <b id="oDist">0</b> m &nbsp;|&nbsp; Buoys: <b id="oBuoys">0</b></p>
+    <p>Score: <b id="oScore">0</b></p>
+    <button class="btn" id="restartBtn">PLAY AGAIN (R)</button>
+  </div>
+</div>
+<script type="importmap">
+  { "imports": {
+      "three": "Engines/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  } }
+</script>
+
+<script type="module" src="Java.Script.Processes\main.js"></script>
+</body>
+</html>
